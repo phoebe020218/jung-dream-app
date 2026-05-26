@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>榮格夢境分析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <div class="app">
+    <header class="app-header">
+      <h1 class="app-title gradient-text">榮格夢境分析</h1>
+      <p class="app-subtitle">Jungian Dream Analysis &nbsp;·&nbsp; 探索內心深處的宇宙</p>
+    </header>
+
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" data-tab="record" role="tab" aria-selected="true">
+        <span class="tab-icon">✦</span><span class="tab-label">記錄夢境</span>
+      </button>
+      <button class="tab-btn" data-tab="journal" role="tab" aria-selected="false">
+        <span class="tab-icon">◎</span><span class="tab-label">夢境日誌</span>
+      </button>
+      <button class="tab-btn" data-tab="insights" role="tab" aria-selected="false">
+        <span class="tab-icon">◈</span><span class="tab-label">心理洞察</span>
+      </button>
+    </nav>
+
+    <!-- ── TAB 1: Record ── -->
+    <section id="tab-record" class="tab-content active" role="tabpanel">
+      <div class="glass card">
+        <h2 class="section-title">記錄你的夢境</h2>
+        <form id="dream-form" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dream-date">日期</label>
+              <input type="date" id="dream-date" required>
+            </div>
+            <div class="form-group">
+              <label for="dream-title">夢境標題</label>
+              <input type="text" id="dream-title" placeholder="給這個夢一個名字…" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="dream-content">夢境內容 <span class="req">*</span></label>
+            <textarea id="dream-content" rows="5" placeholder="詳細描述你的夢境，包含場景、人物、事件、感受…" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="group-label">出現的角色原型 <span class="hint">（可多選）</span></label>
+            <div class="archetype-grid" id="archetype-grid"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="group-label">情緒基調 <span class="hint">（可多選）</span></label>
+            <div class="emotion-tags" id="emotion-tags"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="dream-symbols">夢中象徵物</label>
+            <input type="text" id="dream-symbols" placeholder="例如：鑰匙、大海、迷宮、老屋（用逗號分隔）">
+          </div>
+
+          <div class="form-group">
+            <label for="waking-feeling">清醒後的感受</label>
+            <textarea id="waking-feeling" rows="2" placeholder="醒來後你有什麼感覺？有什麼情緒或身體反應…"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submit-btn">
+            <span id="submit-text">✦ 開始分析</span>
+          </button>
+
+          <div id="form-error" class="form-error hidden"></div>
+        </form>
+
+        <div id="analysis-result" class="analysis-result hidden"></div>
+      </div>
+    </section>
+
+    <!-- ── TAB 2: Journal ── -->
+    <section id="tab-journal" class="tab-content" role="tabpanel">
+      <div id="dream-journal">
+        <div class="loading-state">
+          <span class="loading-ring"></span>
+          <p>載入夢境記錄中…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TAB 3: Insights ── -->
+    <section id="tab-insights" class="tab-content" role="tabpanel">
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card glass">
+          <div class="stat-value" id="stat-total">—</div>
+          <div class="stat-label">記錄總數</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-value" id="stat-top-emotion">—</div>
+          <div class="stat-label">最常見情緒</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-value" id="stat-top-archetype">—</div>
+          <div class="stat-label">最常見原型</div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="glass card chart-card">
+          <h3 class="chart-title">情緒分佈</h3>
+          <div id="emotion-chart" class="bar-chart"></div>
+        </div>
+        <div class="glass card chart-card">
+          <h3 class="chart-title">原型出現頻率</h3>
+          <div id="archetype-chart" class="bar-chart"></div>
+        </div>
+      </div>
+
+      <div class="glass card">
+        <h3 class="chart-title">各夢核心主題</h3>
+        <div id="themes-list"></div>
+      </div>
+
+      <button class="btn-primary" id="generate-insights-btn">
+        <span id="insights-btn-text">◎ 生成整體心理狀態分析</span>
+      </button>
+
+      <div id="overall-analysis" class="hidden"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
